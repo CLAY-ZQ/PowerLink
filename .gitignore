@@ -1,0 +1,9 @@
+# CMake 构建产物
+build/
+*.o
+*.d
+*.a
+
+# 可执行文件
+bin/PowerLink
+*.exe

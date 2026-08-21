@@ -23,14 +23,10 @@
 #include	"board_cfg.h"
 #include    "data_types.h"
 
-//将调试信息打印到端口,调试用
-//#ifndef     _CONSOLE_DEBUG_PRINTF_
-//#define     _CONSOLE_DEBUG_PRINTF_
-//#endif
+
 
 #define   	_SYS_MY_PRINTF_
 #ifdef 		_SYS_MY_PRINTF_
-//#define		printf	my_printf
 #endif
 //#define __UDP_DBG_TIME__
 #define FOREVER     while(1)
@@ -84,20 +80,20 @@
 #define	 SYS_PRINTF_MSG_NUM			200
 
 #define  SYS_DAT_TYPE	 			0x100
-#define  SYS_CMD_TYPE	 			0x200	 		/*收发转换，线路空闲控制*/
-#define  SYS_STA_TYPE	 			0x200	 		/*线路状态*/
-#define	 SYS_RX_EN	 			0x0200  	/*开始接受*/
-#define	 SYS_TX_EN	 			0x0201  	/*开始发送*/
-#define	 SYS_SYNEN	 			0x0202  	/*同步*/
-#define  SYS_INS_IDLE	 			0x0203  	/*插入空闲*/
-#define  SYS_WAIT_ALLS	 			0x0204  	/*发送等待*/
-#define	 SYS_REC_IDLE	 			0x0210  	/*接受空闲*/
-#define	 SYS_REC_OE 	 			0x0211  	/*overrun err */
-#define	 SYS_REC_PE 	 			0x0212   	/*校验错*/
-#define	 SYS_REC_FE 	 			0x0213   	/*帧格式错*/
-#define	 SYS_REC_BI 	 			0x0214   	/*break interrupt*/
-#define  SYS_NET_CON_NUM 			16				/*运行最大连接数*/
-#define  SYS_MAX_PER_LIN  			1000			/*每行文本最大字节数*/
+#define  SYS_CMD_TYPE	 			0x200	 		
+#define  SYS_STA_TYPE	 			0x200	 		
+#define	 SYS_RX_EN	 			0x0200  	
+#define	 SYS_TX_EN	 			0x0201  	
+#define	 SYS_SYNEN	 			0x0202  	
+#define  SYS_INS_IDLE	 			0x0203  	
+#define  SYS_WAIT_ALLS	 			0x0204  	
+#define	 SYS_REC_IDLE	 			0x0210  	
+#define	 SYS_REC_OE 	 			0x0211  	
+#define	 SYS_REC_PE 	 			0x0212   	
+#define	 SYS_REC_FE 	 			0x0213   	
+#define	 SYS_REC_BI 	 			0x0214   	
+#define  SYS_NET_CON_NUM 			16				
+#define  SYS_MAX_PER_LIN  			1000			
 enum	 {SYS_COM_PROTOCOL,SYS_NET_PROTOCOL};
 enum   {SYS_RECDATA,SYS_REQDATA};
 enum	 task_type{SYS_PERIOD,SYS_ONCE_RELATIVE,SYS_ONCE_ABSOLUTE,SYS_MINUTE_PERIOD};
@@ -124,33 +120,33 @@ struct	SYS_STRSTREAM
 #pragma pack(push,1)
 struct	SYS_TIME
 {
-	u_short msecond;  /*必须偶地址开始*/
+	u_short msecond; 
 	u_char	second;
 	u_char	minute;
 	u_char	hour;
 	u_char	day;
 	u_char	month;
 	u_short year;
-	u_char  unuse; /*保证为偶数*/
+	u_char  unuse; 
 };
 #pragma pack(pop)
  
 struct  SYS_COM_INIT
 {
-	int		comId;	//串口打开后的id
+	int		comId;	
 	u_char	com_no;
-	u_short	protocol_type;	/* 由协议确 */
+	u_short	protocol_type;	
 	char	protocol_name[40];
-	u_char	line_mode;	/* 485 232 422 modem异步 modem同步(是否同步)*/
-	u_char	data;		/* 8 */
-	u_char	parity; 	/* n,o,e */
-	u_char	stop;		/* 1,2 */
+	u_char	line_mode;	
+	u_char	data;		
+	u_char	parity; 	
+	u_char	stop;		
 	char	syn[16];
-	int	bps;		/* 波特率*/
+	int	bps;		
 	u_char	addr_num;
 	u_short	dev_addr[256];
-	u_char	list_num;			/*引用表数*/
-	u_char  list_lib_no[10];	/*引用表库号*/
+	u_char	list_num;			
+	u_char  list_lib_no[10];	
 	u_char	list_type[10];
 	u_char	list_description[10][20];
 };
@@ -158,20 +154,20 @@ struct  SYS_COM_INIT
 struct  SYS_CON_INIT
 {
 	u_char	con_no;
-	u_short	protocol_type;	/* 由协议确 */
+	u_short	protocol_type;	
 	char	protocol_name[40];
 	u_char	dev_num;
 	u_short	dev_addr[256];
-	u_char	list_num;			/*引用表数*/
-	u_char  list_lib_no[10];	/*引用表库号*/
+	u_char	list_num;			
+	u_char  list_lib_no[10];	
 	u_char	list_type[10];
 	u_char	list_description[10][20];
 };
 
 struct   SYS_CONFIG_DATA
 {
-	int	con_num;  //网络配置
-	int	com_num;  //串口配置
+	int	con_num; 
+	int	com_num;  
 	int	dev_num;	
 	u_int  	con_use_flag[SYS_CON_NUM];
 	u_int  	com_use_flag[SYS_COM_NUM];
@@ -180,16 +176,16 @@ struct   SYS_CONFIG_DATA
     int	f_pos_con[SYS_CON_NUM];
     int	f_line_con[SYS_CON_NUM];
 };
-struct	SYS_INDEX_ELEMENT		/*索引表元素*/
+struct	SYS_INDEX_ELEMENT		
 {
-	u_int		index;	/*该元素对应的信息索引号（地址、FUN、INF）*/	
+	u_int		index;	
 	u_int 		_index;
 	int		_no;
 	u_int		user_id;
 	u_short 	fun_inf;
 	u_char 		bord_addr;
 };
-struct	SYS_INDEX_LIST			/*索引表*/
+struct	SYS_INDEX_LIST			
 {
 	u_int	list_no;
 	u_int	item_num;
@@ -278,17 +274,17 @@ struct  FAN_DATA
 #pragma pack(push,1)
 struct WAVE_REPORT
 {
-	struct FILE_NAME  disk;  	/*不需要填写,由历史数据库填写*/
-	int		hdr_len;	/*hdr文件的长度,历史数据库填写*/
-	int		cfg_len;	/*cfg文件的长度,历史数据库填写*/
-	int		dat_len;	/*dat文件的长度,历史数据库填写*/
+	struct FILE_NAME  disk;  	
+	int		hdr_len;	
+	int		cfg_len;	
+	int		dat_len;	
 	u_short		dev_addr;
 	u_short		nof;
-	struct		SYS_TIME	time;		/*波形中第一个采样点的时间*/
-	struct		SYS_TIME	fault_time;	/*added by wwl:2005-11-18 15:10*/		
+	struct		SYS_TIME	time;		
+	struct		SYS_TIME	fault_time;		
 	int   		fan_num;
 	struct  	FAN_DATA	fandata[MDL_HTDB_MAX_FAN_NUM];
-	u_int source_file_flag;/*置为0xeb90eb90为有效,否则无效*/
+	u_int source_file_flag;
 	u_char source_file_name[MDL_HTDB_FILE_NAME_LENGTH];
 };
 #pragma pack(pop)
